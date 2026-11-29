@@ -1,0 +1,40 @@
+{
+  "$comment": "Assignment #06 shared contract: Student Event Registration Checker. Used unchanged by the code-based app (src/) and the Appsmith low-code app (lowcode/). Fictional data only.",
+  "limits": { "minSeats": 1, "maxSeats": 4, "studentIdPattern": "^S\\d{4}$", "eventIdPattern": "^EV-\\d{3}$" },
+  "events": [
+    { "id": "EV-101", "title": "Intro to Robotics Workshop", "capacity": 10, "status": "OPEN" },
+    { "id": "EV-102", "title": "Hackathon Kickoff", "capacity": 30, "status": "OPEN" },
+    { "id": "EV-103", "title": "Career Talk", "capacity": 20, "status": "CLOSED" },
+    { "id": "EV-104", "title": "Chess Club Night", "capacity": 8, "status": "OPEN" }
+  ],
+  "registrations": [
+    { "studentId": "S1001", "eventId": "EV-101", "seats": 4 },
+    { "studentId": "S1002", "eventId": "EV-101", "seats": 3 },
+    { "studentId": "S1003", "eventId": "EV-102", "seats": 4 },
+    { "studentId": "S1004", "eventId": "EV-102", "seats": 26 },
+    { "studentId": "S1005", "eventId": "EV-103", "seats": 5 }
+  ],
+  "codes": {
+    "OK": "Registration accepted; seats are reserved.",
+    "INVALID_STUDENT_ID": "Student ID is not S followed by 4 digits.",
+    "INVALID_EVENT_ID": "Event code is not EV- followed by 3 digits.",
+    "UNKNOWN_EVENT": "No event with this code exists.",
+    "INVALID_SEATS": "Seats is not a whole number from 1 to 4.",
+    "EVENT_CLOSED": "Registration for this event is closed.",
+    "DUPLICATE": "This student is already registered for this event.",
+    "NOT_ENOUGH_SEATS": "Fewer seats remain than requested.",
+    "SYSTEM_ERROR": "The request could not be processed; nothing was changed."
+  },
+  "tests": [
+    { "id": "T1", "kind": "normal", "studentId": "S2001", "eventId": "EV-101", "seats": "2", "expect": { "accepted": true, "code": "OK", "remaining": 1 } },
+    { "id": "T2", "kind": "repeated operation", "studentId": "S2001", "eventId": "EV-101", "seats": "1", "expect": { "accepted": false, "code": "DUPLICATE", "remaining": 1 } },
+    { "id": "T3", "kind": "boundary (last seat)", "studentId": "S2002", "eventId": "EV-101", "seats": "1", "expect": { "accepted": true, "code": "OK", "remaining": 0 } },
+    { "id": "T4", "kind": "failure: event full", "studentId": "S2003", "eventId": "EV-101", "seats": "1", "expect": { "accepted": false, "code": "NOT_ENOUGH_SEATS", "remaining": 0 } },
+    { "id": "T5", "kind": "boundary (max seats)", "studentId": "S2004", "eventId": "EV-104", "seats": "4", "expect": { "accepted": true, "code": "OK", "remaining": 4 } },
+    { "id": "T6", "kind": "boundary (max + 1)", "studentId": "S2005", "eventId": "EV-104", "seats": "5", "expect": { "accepted": false, "code": "INVALID_SEATS", "remaining": null } },
+    { "id": "T7", "kind": "invalid input (zero)", "studentId": "S2005", "eventId": "EV-104", "seats": "0", "expect": { "accepted": false, "code": "INVALID_SEATS", "remaining": null } },
+    { "id": "T8", "kind": "invalid input (student ID)", "studentId": "2005", "eventId": "EV-104", "seats": "1", "expect": { "accepted": false, "code": "INVALID_STUDENT_ID", "remaining": null } },
+    { "id": "T9", "kind": "error feedback (closed)", "studentId": "S2006", "eventId": "EV-103", "seats": "1", "expect": { "accepted": false, "code": "EVENT_CLOSED", "remaining": 15 } },
+    { "id": "T10", "kind": "error feedback (unknown event)", "studentId": "S2006", "eventId": "EV-999", "seats": "1", "expect": { "accepted": false, "code": "UNKNOWN_EVENT", "remaining": null } }
+  ]
+}
