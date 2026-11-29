@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Event Registration Checker</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Student Event Registration Checker</h1>
+    <p>Assignment #06 · code-based build · fictional data only · data resets on reload</p>
+  </header>
+  <main>
+    <p id="load-error" class="result fail" hidden>Event data could not be loaded. Nothing can be registered right now.</p>
+    <section class="card">
+      <h2>Register for an event</h2>
+      <form id="form" novalidate>
+        <label>Student ID <input id="student" autocomplete="off" placeholder="S2001" maxlength="20" /></label>
+        <label>Event code <input id="event" autocomplete="off" placeholder="EV-101" maxlength="20" /></label>
+        <label>Seats (1–4) <input id="seats" inputmode="numeric" placeholder="1" maxlength="5" /></label>
+        <div class="actions">
+          <button id="submit" type="submit">Register</button>
+          <button id="reset" type="button" class="secondary">Reset demo data</button>
+        </div>
+      </form>
+      <div id="presets" class="presets" aria-label="Test presets"></div>
+      <div id="result" class="result" role="status" hidden>
+        <p><strong id="result-title"></strong> <code id="result-code"></code></p>
+        <p id="result-message"></p>
+        <p id="result-remaining" class="muted"></p>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Events</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Title</th><th>Capacity</th><th>Taken</th><th>Left</th><th>Status</th></tr></thead>
+          <tbody id="events-body"></tbody>
+        </table>
+      </div>
+      <h3>Registrations (<span id="reg-count">0</span>)</h3>
+      <ul id="registrations"></ul>
+    </section>
+  </main>
+  <script type="module" src="./src/ui.js"></script>
+</body>
+</html>

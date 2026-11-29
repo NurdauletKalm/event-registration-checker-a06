@@ -1,0 +1,13 @@
+{
+  "name": "event-registration-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assignment #06: Student Event Registration Checker (code-based vs low-code)",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/",
+    "check": "node --check src/validation.js && node --check src/registration.js && node --check src/ui.js && node --check src/data.js && node --check scripts/serve.js"
+  },
+  "engines": { "node": ">=20" }
+}
