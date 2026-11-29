@@ -1,0 +1,46 @@
+﻿2026-11-29T18:22:18.0766318Z ##[group]Run npm test
+2026-11-29T18:22:18.0766724Z ^[[36;1mnpm test^[[0m
+2026-11-29T18:22:18.0800732Z shell: /usr/bin/bash -e {0}
+2026-11-29T18:22:18.0801122Z ##[endgroup]
+2026-11-29T18:22:18.3301663Z 
+2026-11-29T18:22:18.3302789Z > event-registration-checker@1.0.0 test
+2026-11-29T18:22:18.3303690Z > node --test tests/
+2026-11-29T18:22:18.3303931Z 
+2026-11-29T18:22:18.4087753Z TAP version 13
+2026-11-29T18:22:18.4324522Z # node:internal/modules/cjs/loader:1433
+2026-11-29T18:22:18.4325205Z #   throw err;
+2026-11-29T18:22:18.4328164Z #   ^
+2026-11-29T18:22:18.4332198Z # Error: Cannot find module '/home/runner/work/event-registration-checker-a06/event-registration-checker-a06/tests'
+2026-11-29T18:22:18.4333560Z #     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+2026-11-29T18:22:18.4335309Z #     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+2026-11-29T18:22:18.4337402Z #     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+2026-11-29T18:22:18.4339469Z #     at Function._load (node:internal/modules/cjs/loader:1216:25)
+2026-11-29T18:22:18.4341238Z #     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+2026-11-29T18:22:18.4343157Z #     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+2026-11-29T18:22:18.4344250Z #     at node:internal/main/run_main_module:36:49 {
+2026-11-29T18:22:18.4344855Z #   code: 'MODULE_NOT_FOUND',
+2026-11-29T18:22:18.4345771Z #   requireStack: []
+2026-11-29T18:22:18.4346630Z # }
+2026-11-29T18:22:18.4347943Z # Node.js v22.23.5
+2026-11-29T18:22:18.4381173Z # Subtest: tests
+2026-11-29T18:22:18.4387126Z not ok 1 - tests
+2026-11-29T18:22:18.4387781Z   ---
+2026-11-29T18:22:18.4388178Z   duration_ms: 33.637781
+2026-11-29T18:22:18.4388614Z   type: 'test'
+2026-11-29T18:22:18.4389579Z   location: '/home/runner/work/event-registration-checker-a06/event-registration-checker-a06/tests:1:1'
+2026-11-29T18:22:18.4390873Z   failureType: 'testCodeFailure'
+2026-11-29T18:22:18.4391417Z   exitCode: 1
+2026-11-29T18:22:18.4391821Z   signal: ~
+2026-11-29T18:22:18.4392200Z   error: 'test failed'
+2026-11-29T18:22:18.4392611Z   code: 'ERR_TEST_FAILURE'
+2026-11-29T18:22:18.4393069Z   ...
+2026-11-29T18:22:18.4393383Z 1..1
+2026-11-29T18:22:18.4393696Z # tests 1
+2026-11-29T18:22:18.4394028Z # suites 0
+2026-11-29T18:22:18.4394374Z # pass 0
+2026-11-29T18:22:18.4394691Z # fail 1
+2026-11-29T18:22:18.4395017Z # cancelled 0
+2026-11-29T18:22:18.4395360Z # skipped 0
+2026-11-29T18:22:18.4395682Z # todo 0
+2026-11-29T18:22:18.4396046Z # duration_ms 54.207774
+2026-11-29T18:22:18.4527372Z ##[error]Process completed with exit code 1.
