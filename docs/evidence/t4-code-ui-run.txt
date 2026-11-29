@@ -1,0 +1,75 @@
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_00_app_loaded.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T1.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T2.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T3.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T4.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T5.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T6.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T7.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T8.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T9.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_T10.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_11_reset_restores_seed.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_12_failure_data_unavailable.png (1920x1200)
+saved C:\Users\tiker\Downloads\Assignment06_Kalmurzaev_Nurdaulet\event-registration-checker\docs\screenshots\code_13_mobile_390px.png (1920x1200)
+[
+  {
+    "id": "T1",
+    "code": "OK",
+    "text": "Accepted OK S2001 registered 2 seat(s) for EV-101 (Intro to Robotics Workshop). 1 left. Seats left for this event: 1"
+  },
+  {
+    "id": "T2",
+    "code": "DUPLICATE",
+    "text": "Rejected DUPLICATE S2001 is already registered for EV-101. Seats left for this event: 1"
+  },
+  {
+    "id": "T3",
+    "code": "OK",
+    "text": "Accepted OK S2002 registered 1 seat(s) for EV-101 (Intro to Robotics Workshop). 0 left. Seats left for this event: 0"
+  },
+  {
+    "id": "T4",
+    "code": "NOT_ENOUGH_SEATS",
+    "text": "Rejected NOT_ENOUGH_SEATS Only 0 seat(s) left for EV-101; you asked for 1. Seats left for this event: 0"
+  },
+  {
+    "id": "T5",
+    "code": "OK",
+    "text": "Accepted OK S2004 registered 4 seat(s) for EV-104 (Chess Club Night). 4 left. Seats left for this event: 4"
+  },
+  {
+    "id": "T6",
+    "code": "INVALID_SEATS",
+    "text": "Rejected INVALID_SEATS Seats must be a whole number from 1 to 4."
+  },
+  {
+    "id": "T7",
+    "code": "INVALID_SEATS",
+    "text": "Rejected INVALID_SEATS Seats must be a whole number from 1 to 4."
+  },
+  {
+    "id": "T8",
+    "code": "INVALID_STUDENT_ID",
+    "text": "Rejected INVALID_STUDENT_ID Enter a student ID as S followed by 4 digits, e.g. S2001."
+  },
+  {
+    "id": "T9",
+    "code": "EVENT_CLOSED",
+    "text": "Rejected EVENT_CLOSED Registration for EV-103 is closed. Seats left for this event: 15"
+  },
+  {
+    "id": "T10",
+    "code": "UNKNOWN_EVENT",
+    "text": "Rejected UNKNOWN_EVENT No event with this code exists. Check the event list."
+  },
+  {
+    "id": "reset",
+    "text": "EV-101 Intro to Robotics Workshop 10 7 3 OPEN EV-102 Hackathon Kickoff 30 30 0 OPEN EV-103 Career Talk 20 5 15 CLOSED EV-104 Chess Club Night 8 0 8 OPEN"
+  },
+  {
+    "id": "load-failure",
+    "text": "Event data could not be loaded. Nothing can be registered right now.",
+    "submitDisabled": true
+  }
+]
