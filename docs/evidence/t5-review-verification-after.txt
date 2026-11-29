@@ -1,0 +1,18 @@
+# Verification of review findings (2026-11-29T23:16:20+05:00, commit 64ae0ab)
+## F3 .git / docs exposure
+GET /.git/config -> 404
+GET /docs/evidence/timing-log.txt -> 404
+GET /package.json -> 404
+## F2 sibling-prefix traversal
+GET /..%2Fevent-registration-checker-old%2Fsecret.txt -> 404
+## F8 response headers
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+## F4 / F6
+F4 missing capacity -> SYSTEM_ERROR
+F6 look-alike -> INVALID_STUDENT_ID | 0004 -> INVALID_SEATS
+## F1 malformed escape
+GET /% -> 400
+GET / afterwards -> 200

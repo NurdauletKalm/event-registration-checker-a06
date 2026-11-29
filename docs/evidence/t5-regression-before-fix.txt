@@ -1,0 +1,13 @@
+## regression tests against ORIGINAL code (git stash of src/scripts fixes)
+✔ T1–T10 in sequence match the shared contract (1.1075ms)
+✔ rejected requests never change state (same object returned) (0.1577ms)
+✔ accepted request does not mutate the previous state (0.1179ms)
+✔ corrupted data -> SYSTEM_ERROR, nothing changed (0.1615ms)
+✔ validation edge cases (0.1161ms)
+✔ remainingSeats (0.0877ms)
+✖ tests\review-fixes.test.js (55.6134ms)
+ℹ pass 6
+ℹ fail 1
+✖ failing tests:
+✖ tests\review-fixes.test.js (55.6134ms)
+ORIGINAL code: F4 missing capacity -> OK (expected SYSTEM_ERROR) | F6 look-alike ok= true | F6 0004 ok= true

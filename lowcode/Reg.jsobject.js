@@ -38,13 +38,16 @@ export default {
   // Pure decision: returns { decision, regs } and never mutates the regs it receives.
   decide(regs, studentText, eventText, seatsText) {
     try {
-      const studentId = String(studentText ?? '').trim().toUpperCase();
-      const eventId = String(eventText ?? '').trim().toUpperCase();
+      const st = String(studentText ?? '').trim();
+      const et = String(eventText ?? '').trim();
       const s = String(seatsText ?? '').trim();
       const no = (code, message, remaining) => ({ decision: { accepted: false, code, message, remaining }, regs });
-      if (!/^S\d{4}$/.test(studentId)) return no('INVALID_STUDENT_ID', 'Enter a student ID as S followed by 4 digits, e.g. S2001.', null);
-      if (!/^EV-\d{3}$/.test(eventId)) return no('INVALID_EVENT_ID', 'Enter an event code as EV- followed by 3 digits, e.g. EV-101.', null);
-      const seats = /^\d+$/.test(s) ? Number(s) : NaN;
+      // Checked on the original ASCII text before upper-casing (review finding F6).
+      if (!/^[Ss][0-9]{4}$/.test(st)) return no('INVALID_STUDENT_ID', 'Enter a student ID as S followed by 4 digits, e.g. S2001.', null);
+      if (!/^[Ee][Vv]-[0-9]{3}$/.test(et)) return no('INVALID_EVENT_ID', 'Enter an event code as EV- followed by 3 digits, e.g. EV-101.', null);
+      const studentId = st.toUpperCase();
+      const eventId = et.toUpperCase();
+      const seats = /^[1-9][0-9]*$/.test(s) ? Number(s) : NaN;
       if (!Number.isInteger(seats) || seats < 1 || seats > 4) return no('INVALID_SEATS', 'Seats must be a whole number from 1 to 4.', null);
       const ev = this.SEED_EVENTS.find((e) => e.id === eventId);
       if (!ev) return no('UNKNOWN_EVENT', 'No event with this code exists. Check the event list.', null);

@@ -1,0 +1,13 @@
+# SAST (source inspection) 2026-11-29T23:13:22+05:00
+## dangerous DOM sinks (innerHTML, outerHTML, insertAdjacentHTML, document.write, eval, new Function)
+src/ui.js:2:// All text is written with textContent (never innerHTML), so input cannot inject markup.
+## network calls / external URLs
+src/data.js:3:  const res = await fetch(url);
+scripts/serve.js:11:  const urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+scripts/serve.js:20:}).listen(port, '127.0.0.1', () => console.log(`Serving ${root} on http://127.0.0.1:${port}`));
+## secrets
+lowcode/Reg.jsobject.js:2:  // Appsmith JS Object "Reg" — same contract as shared/contract.json (fictional data only, no APIs, no secrets).
+## .env files
+none
+## CSP
+Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'

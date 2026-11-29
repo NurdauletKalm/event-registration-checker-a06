@@ -6,8 +6,9 @@ import { validateRequest } from './validation.js';
 export function remainingSeats(state, eventId) {
   const ev = state.events.find((e) => e.id === eventId);
   if (!ev) return null;
-  const taken = state.registrations.filter((r) => r.eventId === eventId).reduce((sum, r) => sum + r.seats, 0);
-  return ev.capacity - taken;
+  const regs = state.registrations.filter((r) => r.eventId === eventId);
+  if (!Number.isInteger(ev.capacity) || regs.some((r) => !Number.isInteger(r.seats))) return NaN; // F4: bad data -> NaN
+  return ev.capacity - regs.reduce((sum, r) => sum + r.seats, 0);
 }
 
 /**
@@ -24,6 +25,8 @@ export function register(state, raw) {
     if (!ev) return reject(state, 'UNKNOWN_EVENT', 'No event with this code exists. Check the event list.', null);
 
     const remaining = remainingSeats(state, ev.id);
+    // F4: corrupted data that does not throw (missing capacity, string seats) must fail closed.
+    if (!Number.isInteger(remaining) || remaining < 0) throw new Error('inconsistent event data');
     if (ev.status !== 'OPEN') return reject(state, 'EVENT_CLOSED', `Registration for ${ev.id} is closed.`, remaining);
     if (state.registrations.some((r) => r.eventId === ev.id && r.studentId === v.studentId)) {
       return reject(state, 'DUPLICATE', `${v.studentId} is already registered for ${ev.id}.`, remaining);

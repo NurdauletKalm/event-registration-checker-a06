@@ -1,0 +1,25 @@
+
+> event-registration-checker@1.0.0 test
+> node --test tests/
+
+✔ T1–T10 in sequence match the shared contract (1.1585ms)
+✔ rejected requests never change state (same object returned) (0.1508ms)
+✔ accepted request does not mutate the previous state (0.1175ms)
+✔ corrupted data -> SYSTEM_ERROR, nothing changed (0.161ms)
+✔ validation edge cases (0.1196ms)
+✔ remainingSeats (0.0818ms)
+✔ F1: malformed percent-escape returns 400 and the server keeps running (24.3403ms)
+✔ F2: sibling directory with the same name prefix cannot be read (5.5559ms)
+✔ F3: only app files are served (.git, docs, tests, package files are not) (9.9026ms)
+✔ F8: security headers are sent (2.8571ms)
+✔ F4: corrupted data that does not throw fails closed with SYSTEM_ERROR (0.3829ms)
+✔ F6: look-alike characters and leading zeros are rejected (0.0887ms)
+✔ F9: rejection messages never echo raw input (0.0796ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.9551

@@ -1,0 +1,19 @@
+# Verification of review findings BEFORE fixes (2026-11-29T23:14:36+05:00, commit 64ae0ab)
+## F3 .git exposure
+GET /.git/config -> 200
+GET /docs/evidence/timing-log.txt -> 200
+## F2 sibling-prefix traversal
+sibling-secret (fictional test file)
+ -> 200
+## F8 response headers
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+X-Content-Type-Options: nosniff
+## F4 NaN capacity accepted
+{"accepted":true,"code":"OK","message":"S2001 registered 1 seat(s) for EV-101 (t). NaN left.","remaining":null}
+## F6 look-alike student ID and leading zeros
+{"ok":true,"studentId":"S2001","eventId":"EV-101","seats":4}
+## F1 malformed escape kills server
+GET /% -> 000
+GET / afterwards -> 000
+server not responding (exit code 7)
