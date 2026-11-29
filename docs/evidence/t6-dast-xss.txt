@@ -1,0 +1,19 @@
+[
+  {
+    "app": "code-based",
+    "results": [
+      "Rejected INVALID_STUDENT_ID Enter a student ID as S followed by 4 digits, e.g. S2001.",
+      "Rejected INVALID_SEATS Seats must be a whole number from 1 to 4."
+    ],
+    "dialogs": 0,
+    "injected": 0
+  },
+  {
+    "app": "low-code",
+    "results": [
+      "❌ Rejected [INVALID_STUDENT_ID] Enter a student ID as S followed by 4 digits, e.g. S2001."
+    ],
+    "dialogs": 0,
+    "injected": 0
+  }
+]
