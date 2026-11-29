@@ -1,0 +1,10 @@
+{
+  "pages": "Accepted OK S2001 registered 2 seat(s) for EV-101 (Intro to Robotics Workshop). 1 left. Seats left for this event: 1",
+  "pagesSecretPaths": [
+    "tests/contract.test.js 404",
+    "docs/evidence/timing-log.txt 404"
+  ],
+  "pagesErrors": [],
+  "appsmith": "✅ Accepted [OK] S2001 registered 2 seat(s) for EV-101 (Intro to Robotics Workshop). 1 left. Seats left: 1",
+  "appsmithErrors": []
+}
